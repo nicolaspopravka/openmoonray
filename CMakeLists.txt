@@ -4,6 +4,8 @@
 
 cmake_minimum_required (VERSION 3.23.1)
 
+# ASWF loads dependency targets from the project include before subdirectories.
+set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
 project(openmoonray)
 
 list(APPEND CMAKE_MESSAGE_CONTEXT ${PROJECT_NAME})
@@ -15,9 +17,7 @@ if(MOONRAY_DEPENDENCY_CONTEXT)
     endif()
     include("${MOONRAY_DEPENDENCY_CONTEXT}")
 endif()
-if(NOT DEFINED CMAKE_INSTALL_PREFIX OR ${CMAKE_INSTALL_PREFIX} STREQUAL "/usr/local")
-    set(CMAKE_INSTALL_PREFIX ${CMAKE_SOURCE_DIR}/release)
-endif()
+# Keep CMake's /usr/local default so setup.sh and shader export use the install prefix.
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake_modules/cmake)
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/rats/cmake)
 
